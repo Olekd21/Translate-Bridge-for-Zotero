@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>阅读足迹</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><span class="brand"><img src="icons/icon-32.png" alt=""> 阅读足迹</span><span class="edition">阅读与文献</span></header>
+  <main>
+    <div class="eyebrow">当前页面 <span id="source"></span></div>
+    <section class="reading-card" aria-live="polite">
+      <div class="card-top"><span id="type" class="type">正在识别</span><span id="recognition"></span></div>
+      <h1 id="reading-title">正在读取页面信息…</h1>
+      <p id="author" class="muted"></p>
+      <div id="topics" class="topics"></div>
+      <p id="category-note" class="fine"></p>
+      <p id="reason" class="reading-state"></p>
+    </section>
+    <div class="connection"><span id="status">检查本机连接…</span><button id="configure" class="text-button">桌面连接（可选）</button></div>
+    <p class="rule">只记录前台阅读 · 静止 5 分钟暂停（默认）</p>
+    <div class="reading-actions"><button id="open-panel" class="primary">打开阅读侧栏</button><div class="reading-shortcuts"><button id="open-records" class="secondary">阅读记录</button><button id="open-notes" class="secondary">我的笔记</button></div></div><p id="note-status" class="fine"></p><details id="editing"><summary>纠正识别 / 手动添加</summary>
+      <label>标题<input id="title" maxlength="300"></label>
+      <div class="fields"><label>内容类型<select id="content-type"><option>论文</option><option>图书</option><option>杂志文章</option><option>文章</option></select></label><label>主题标签<input id="topic-input" placeholder="用逗号分隔" maxlength="120"></label></div>
+      <label>DOI（选填）<input id="doi" placeholder="10.…" maxlength="200"></label>
+      <button id="mark" class="primary">保存并记录此页</button><button id="unmark" class="secondary">恢复自动识别</button>
+      <p class="fine">分类会随阅读记录保存到本机，可在全部记录中进一步整理。</p>
+    </details>
+    <section class="site-policy"><label>这个网站 <span id="site-host" class="fine"></span><select id="site-mode" aria-label="网站阅读规则"><option value="auto">自动识别正文</option><option value="include">始终计入阅读</option><option value="exclude">不计入阅读</option><option value="official" hidden>采用微信读书官方时长</option></select></label><p id="site-feedback" class="fine" role="status">规则覆盖此网站及其子域名。</p></section>
+    <p id="zotero-pending" class="fine" hidden></p><button id="manage-pending" class="secondary" hidden>查看 Zotero 待同步记录</button>
+    <button id="exclude" class="exclude">不记录这个页面</button>
+    <details id="connection-settings"><summary>本机桌面连接（可选）</summary><p id="desktop-status" class="muted"></p><p class="fine">推荐从桌面阅读足迹的“设置与连接”点击“连接浏览器”。下面是备用的手动连接方式。</p><label>连接密钥<input id="token" type="password" autocomplete="off" placeholder="粘贴一次即可" maxlength="64"></label><button id="connect" class="primary">保存连接</button></details>
+    <p id="message" role="status"></p>
+  </main>
+  <footer>识别在本机完成，不上传阅读正文</footer>
+  <script src="site-policy.js"></script><script src="popup.js"></script>
+</body></html>

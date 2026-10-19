@@ -1,6 +1,6 @@
 {
   "name": "paper-bridge",
-  "version": "1.5.5",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -17,6 +17,7 @@
     "build:zotero": "npm run build --prefix packages/zotero-addon",
     "check:extension": "node scripts/check-extension.mjs",
     "build:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1",
-    "test:issues": "node --test scripts/test-issue-store.mjs"
+    "test:issues": "node --test scripts/test-issue-store.mjs",
+    "build:reading-browser": "node reading-footprint/scripts/build-browser.cjs"
   }
 }

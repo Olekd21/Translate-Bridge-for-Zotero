@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阅读足迹 · 文献设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="rail" aria-hidden="true"></div>
+        <div class="header-content">
+          <img src="icons/icon-48.png" width="48" height="48" alt="" />
+          <div>
+            <p class="kicker">Source ↔ Zotero</p>
+            <h1>阅读足迹 · 文献设置</h1>
+            <p class="version" id="version"></p>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2>连接本地 Zotero</h2>
+        <p>
+          在 Zotero 的“工具 → Translate Bridge for Zotero →
+          复制配对码”中获取配对码，然后粘贴到这里。配对码加密保存在此浏览器。
+        </p>
+        <label>
+          配对码
+          <input
+            id="pairing-token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <p class="field-help">
+          使用文献批注时保持 Zotero 运行；无需安装阅读足迹桌面软件。配对码不会写入阅读记录或导出文件。
+        </p>
+        <div class="actions">
+          <button id="save" class="primary" type="button">保存并测试</button>
+          <button id="retry" type="button">重试待同步笔记</button>
+        </div>
+        <p id="status" role="status" data-tone="neutral">尚未测试连接</p>
+      </section>
+
+      <section id="pending-section"><h2>待处理的同步任务</h2><p>可重试，也可清除提醒。清除后停止重试，摘录保留在下方“已忽略任务”；不会删除阅读足迹笔记或 Zotero 批注。</p><button id="clear-outbox" type="button">清除全部失败提醒</button><div id="outbox-list"></div><details><summary>已忽略任务 <span id="dismissed-count"></span></summary><p>恢复只放回待处理列表，不会立即写入 Zotero。</p><div id="dismissed-list"></div></details></section>
+      <section><h2>旧版文章草稿</h2><p>升级时有同名草稿的旧副本保留在这里。可以查看、复制或下载；当前草稿不会被覆盖。</p><div id="legacy-drafts"></div><p id="migration-status" role="status"></p></section>
+      <section><h2>问题记录与复核</h2><p>点击后保存当前错误和诊断，无需填写原因。文章中的问题请在文章侧栏记录，以保留选区位置。</p><div class="actions"><button id="record-issue" type="button">记录当前问题</button><a href="issues.html">打开本机问题记录</a></div><p id="issue-capture-status" role="status"></p></section>
+      <section class="note">
+        <h2>PDF 原文同步</h2>
+        <p>
+          可选择英文原文，也可先刷新英文页面、再开启整页翻译并选择中文句子。同步成功后，Zotero
+          会在 PDF
+          对应英文上创建原生高亮；中文译文和你的笔记会写入该高亮的批注。定位覆盖
+          PDF 全文，首次同步时需等待全文读取。
+        </p>
+      </section>
+
+      <section>
+        <h2>首次使用</h2>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            <p>在 Zotero 中安装随程序提供的 Translate Bridge for Zotero 1.5.8；旧版可直接升级，保留已有配对。组件位于安装目录的 zotero-connector 文件夹。</p>
+          </li>
+          <li>
+            <span>2</span>
+            <p>
+              从 Zotero“工具 → Translate Bridge for Zotero →
+              复制配对码”获取配对码，在本页保存并测试。
+            </p>
+          </li>
+          <li>
+            <span>3</span>
+            <p>打开论文网页，刷新一次后再使用浏览器整页翻译并选择中文。</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

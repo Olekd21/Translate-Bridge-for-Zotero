@@ -1,0 +1,13 @@
+// 在 reading-footprint 目录 npm ci 后构建 Zotero；Python 3 通过 PATH 或 PYTHON 环境变量指定。
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const root=path.resolve(__dirname,'..'),source=path.join(root,'connectors/zotero-bridge'),dependencies=path.join(root,'node_modules'),esbuild=require('esbuild');
+const pkg=JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8')),tag=process.argv[2]||pkg.version,out=path.join(root,'dist','zotero-bridge-'+tag),xpi=path.join(root,'dist','translate-bridge-zotero-'+tag+'.xpi');
+if(fs.existsSync(out)||fs.existsSync(xpi))throw Error('Build destination exists');
+const values={...pkg.config,author:pkg.author,description:pkg.description,homepage:pkg.homepage,buildVersion:pkg.version,buildTime:new Date().toISOString()};
+function copy(a,b){fs.mkdirSync(b,{recursive:true});for(const e of fs.readdirSync(a,{withFileTypes:true})){const x=path.join(a,e.name),y=path.join(b,e.name);if(e.isDirectory())copy(x,y);else if(/\.(js|json|xhtml|html|css|ftl)$/.test(x)){let s=fs.readFileSync(x,'utf8');for(const [k,v] of Object.entries(values))s=s.replaceAll('__'+k+'__',v);fs.writeFileSync(y,s);}else fs.copyFileSync(x,y);}}
+(async()=>{copy(path.join(source,'addon'),out);
+// Zotero 10 的 Extension.sys.mjs 强制要求 update_url；保留原组件发布地址。
+const manifestPath=path.join(out,'manifest.json'),manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));manifest.applications.zotero.update_url='https://github.com/Olekd21/Translate-Bridge-for-Zotero/releases/download/release/update.json';fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2));
+for(const locale of fs.readdirSync(path.join(out,'locale'))){const dir=path.join(out,'locale',locale);for(const name of fs.readdirSync(dir))if(name.endsWith('.ftl')&&!name.startsWith(pkg.config.addonRef+'-'))fs.renameSync(path.join(dir,name),path.join(dir,pkg.config.addonRef+'-'+name));}
+await esbuild.build({entryPoints:[path.join(source,'src/index.ts')],nodePaths:[dependencies],tsconfigRaw:{compilerOptions:{target:'ESNext'}},bundle:true,target:'firefox115',define:{__env__:'"production"'},outfile:path.join(out,'content/scripts/paperbridge.js')});
+const result=cp.spawnSync(process.env.PYTHON || 'python',['-c','from pathlib import Path;from zipfile import ZipFile,ZIP_DEFLATED;import sys;root=Path(sys.argv[1]);z=ZipFile(sys.argv[2],"w",ZIP_DEFLATED);[z.write(p,p.relative_to(root).as_posix()) for p in sorted(root.rglob("*")) if p.is_file()];z.close()',out,xpi],{encoding:'utf8',windowsHide:true});if(result.status)throw Error(result.stderr);console.log(JSON.stringify({out,xpi,version:pkg.version}));})().catch(e=>{console.error(e);process.exitCode=1;});

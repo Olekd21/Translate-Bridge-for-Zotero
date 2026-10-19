@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate Bridge for Zotero 用户手册</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --line: #e5e5e7;
+        --blue: #0071e3;
+        --soft: #f5f5f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fff;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+          sans-serif;
+        line-height: 1.65;
+      }
+      main {
+        width: min(760px, calc(100% - 40px));
+        margin: 56px auto 80px;
+      }
+      header {
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        margin: 8px 0 10px;
+        font-size: clamp(34px, 7vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+      }
+      section {
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 22px;
+        letter-spacing: -0.015em;
+      }
+      ol,
+      ul {
+        margin: 0;
+        padding-left: 1.4em;
+      }
+      li + li {
+        margin-top: 8px;
+      }
+      code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--soft);
+        font-family: Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .tip {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--soft);
+        color: #424245;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 16px 0 18px;
+      }
+      .flow span {
+        padding: 12px 10px;
+        border-radius: 12px;
+        background: #f0f6ff;
+        color: #064f9e;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .faq strong {
+        color: var(--ink);
+      }
+      footer {
+        padding-top: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 560px) {
+        main {
+          margin-top: 32px;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">TRANSLATE BRIDGE FOR ZOTERO · 1.5.5</div>
+        <h1>三步开始使用</h1>
+        <p class="lead">
+          在论文网页中阅读和做笔记，并把高亮、中文翻译与个人笔记同步到 Zotero
+          PDF 的对应原文位置。
+        </p>
+      </header>
+      <section>
+        <h2>1.5.5：Google 翻译句子与英文来源</h2>
+        <p>继续使用 Chrome 的 Google 翻译，修复引用换行造成整段没有锚点、翻译跨句串位及厂家缩写误断句。</p>
+        <p>普通句子直接恢复英文；谷歌将一个英文长句拆成多个中文句时，显示完整原句与译文，由你点击“采用完整原句范围”。这会补充标注范围，不把局部译文当成精确英文片段。</p>
+        <p><strong>原位更新 Chrome 扩展后，先恢复论文英文、刷新，再启用谷歌翻译。</strong>1.5.4 用户此次只需更新 Chrome 部分。整句可能比原页面更频繁换行。</p>
+        <p>已检查 VEGF-C/VEGFR-3 压力超负荷文章的摘要、正文与图注；详情见 VALIDATION-1.5.5.md。问题仍仅在主动点击后保存。</p>
+      </section>
+      <section>
+        <h2>1.5.4：本机问题记录与逐条复核</h2>
+        <ol>
+          <li>只有点击“记录当前问题”才入库；直接保存错误代码、定位诊断、选区和文章信息，无需填写原因。单纯报错不会保存。</li>
+          <li>打开侧栏底部的“问题记录”，点“导出全部记录”，把 JSON 文件统一提交。数据只在本机，不自动上传。</li>
+          <li>更新后从记录点“打开文章并找回位置”。中文记录需先启用 Google 翻译，再点“重新查找位置”。</li>
+          <li>找到选区后点“用此选区重新匹配”，由你标记“已解决／仍有问题”和备注；系统保留复核版本与历史。</li>
+        </ol>
+        <p>问题库提供“导入本次 Nature 1.5.2 问题”按钮。重复问题自动合并，旧备份不会覆盖已有复核结果。文字改变或多处匹配时会提示，不自动猜位置。</p>
+        <p><strong>用新文件覆盖原 Chrome 扩展目录，再点“重新加载”，不要先卸载。</strong>记录在当前 Chrome 配置的本地存储中；改换加载目录、卸载或清除浏览器数据前请导出备份，换目录后导入恢复。原有论文页面先恢复英文、刷新，再翻译。</p>
+        <p>保留上一版的原位置回访、人工复核与来源关联修复。本版仅调整为主动点击记录，验证见 VALIDATION-1.5.4.md。</p>
+      </section>
+      <section>
+        <h2>1.5.2：阅读卡顿与网页高亮稳定性</h2>
+        <ul>
+          <li>页面无关区域更新不再清空高亮、重新读取 Zotero；正文更新只重建受影响段落的文字索引。</li>
+          <li>保留未改变的高亮、批注卡片和正在编辑的笔记，重复刷新合并为一次请求。</li>
+          <li>Zotero 暂时离线时保留上次批注并提示；确认删除后，旧请求及后续翻译不会让划线重现。</li>
+          <li>初次打开、返回页面、重新激活浏览器窗口或手动刷新时更新批注。直接在 Zotero 删除后，可返回网页或点击“刷新批注”。</li>
+        </ul>
+        <p><strong>1.5.1 用户只需更新 Chrome 扩展，并刷新所有已打开的论文标签页。</strong>先恢复英文、刷新，再启用 Google 翻译；只重新加载扩展不会停止旧页面中的监听逻辑。无需重新配对。</p>
+        <p>隔离 Chromium 回归与真实使用验证边界见同包 VALIDATION-1.5.2.md。</p>
+      </section>
+      <section>
+        <h2>1.5.1：数字引用句界与 Wiley 行内结构</h2>
+        <ul>
+          <li><code>E14.5.13 The nascent...</code> 现在保留 <code>E14.5</code> 时间点，并把 <code>.13</code> 识别为前句引用。</li>
+          <li><code>.13</code>、<code>.13–15</code> 和 <code>.[13–15]</code> 均可作为合法英文句末。</li>
+          <li>普通小数 <code>1.25</code>、<code>0.05</code>、单独的 <code>E14.5</code> 以及附录标题 <code>B.6</code> 不会被误拆。</li>
+          <li>Wiley 等页面把一句话拆在多个带 <code>id</code> 的行内元素中时，扩展会继续建立句子锚点，并只消除 DOM 抽取产生的重复 <code>id</code>。</li>
+          <li>本次修复位于 Chrome 扩展；更新后请先恢复英文并刷新，再启用 Google 整页翻译。</li>
+        </ul>
+        <p>验证记录见同包 VALIDATION-1.5.1.md。Zotero 已为 1.4.8 或更新版本时可继续使用，无需重新配对。</p>
+      </section>
+      <section>
+        <h2>1.5.0：英文快照与 Google 译文彻底分离</h2>
+        <ul>
+          <li>翻译前建立不可覆盖的英文段落与句子快照；Google 生成的中文、引用和空节点不能再污染英文来源。</li>
+          <li>Google 整体替换段落或复制 marker 后，完整来源集合仍可关联原快照，不要求物理节点全页唯一。</li>
+          <li>诊断分别报告逻辑句子和物理碎片；101 个翻译碎片不会变成 101 个英文句子。</li>
+          <li>句号后带空格的上标引用仍归入前句；跨段复制、正文缺失和未知来源继续拒绝。</li>
+          <li>保留 1.4.8 的 Zotero 事件驱动与单击跳转修复，以及删除批注划线不闪回的处理。</li>
+        </ul>
+        <p>继续使用 Chrome 自带的 Google 整页翻译；1.4.6 的独立中文阅读层保持撤回。验证记录见同包 VALIDATION-1.5.0.md。</p>
+        <p><strong>本次英文快照修复在 Chrome 扩展中。</strong>更新后先把论文恢复英文并刷新一次，再启用翻译。Zotero 已为 1.4.8 时可继续使用，无需重新配对。</p>
+      </section>
+
+      <section>
+        <h2>先确认：只需安装 Translate Bridge for Zotero 两端</h2>
+        <ul>
+          <li>
+            <strong>必需：</strong>Zotero 桌面版 + 本包 Zotero 插件；桌面 Chrome
+            138+ + 本包 Chrome 扩展，两端运行在同一电脑。
+          </li>
+          <li>
+            <strong>同步高亮必需：</strong>Zotero 中已有对应论文和带文字层的
+            PDF；纯扫描图片不能直接定位。
+          </li>
+          <li>
+            <strong>翻译条件：</strong>中文阅读继续使用 Chrome 自带的 Google
+            整页翻译。扩展内英文选区翻译及部分反查仍使用本地 Translator
+            与英中语言包，首次可能下载，实际可用性取决于设备和网页。<a
+              href="https://developer.chrome.com/docs/ai/translator-api"
+              >Chrome 官方说明</a
+            >
+          </li>
+          <li>
+            <strong>可选：</strong>Zotero Connector
+            方便收录论文，不是同步的必需组件。
+          </li>
+          <li>
+            <strong>无需安装：</strong>LLM-for-Zotero、PDF
+            Translate、Style、Better BibTeX、OCR 插件；无需 AI API key、Node.js
+            或 Python。
+          </li>
+        </ul>
+        <div class="tip">
+          Zotero 端已验证：Windows + Zotero 9.0.6 / 10.0.3。插件声明支持 Zotero 7–10，其他版本和
+          macOS/Linux 尚未完成同等实机验证，建议先测试一篇论文。
+        </div>
+      </section>
+      <section>
+        <h2>1. 安装 Zotero 插件</h2>
+        <ol>
+          <li>打开 Zotero，点击“工具 → 插件”。</li>
+          <li>点击右上角齿轮，选择“从文件安装插件”。</li>
+          <li>选择 <code>Translate-Bridge-Zotero-1.5.5.xpi</code>。</li>
+          <li>完全退出 Zotero，再重新打开。</li>
+          <li>点击“工具 → Translate Bridge for Zotero → 复制配对码”。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>2. 安装 Chrome 扩展</h2>
+        <ol>
+          <li>在 Chrome 地址栏打开 <code>chrome://extensions/</code>。</li>
+          <li>开启右上角“开发者模式”，点击“加载已解压的扩展程序”。</li>
+          <li>选择整个 <code>Translate-Bridge-Chrome-1.5.5</code> 文件夹。</li>
+          <li>进入 Translate Bridge for Zotero 的“详情 → 扩展程序选项”。</li>
+          <li>粘贴配对码，点击“保存并测试”。</li>
+        </ol>
+        <div class="tip">
+          建议点击 Chrome 工具栏的拼图图标，把 Translate Bridge for Zotero 固定在工具栏。
+        </div>
+      </section>
+      <section>
+        <h2>3. 阅读、做笔记并同步</h2>
+        <div class="flow">
+          <span>选择完整句子</span><span>翻译并做笔记</span
+          ><span>同步到 Zotero</span>
+        </div>
+        <ol>
+          <li>
+            在 Zotero
+            选中论文，点列表顶部带蓝色桥形图标的“网页阅读”；也可右键选“Paper
+            Bridge · 在浏览器中阅读”。
+          </li>
+          <li>
+            网址由系统默认浏览器打开；如果不是 Chrome，请复制到
+            Chrome。首次翻译前先让英文正文完整加载。
+          </li>
+          <li>英文正文加载完成后，照常使用 Chrome 的“翻译成中文”。</li>
+          <li>在 Google 翻译后的网页中选择完整中文句子或连续句子。</li>
+          <li>选择高亮颜色，可填写个人笔记，然后点击“同步到 Zotero”。</li>
+          <li>
+            点击“打开选中段落”可定位当前段落；同步成功后会直接定位到该高亮。
+          </li>
+        </ol>
+        <div class="tip">
+          批注中“我的笔记”排在最上方，中文翻译在下方。<code>Ctrl + Enter</code>
+          可同步，<code>Esc</code> 可关闭侧栏。
+        </div>
+        <div class="tip">
+          “打开这篇文章”始终可用；“打开选中段落”在未选择文字时为灰色，选中并恢复出英文锚点后会变亮。
+        </div>
+      </section>
+      <section class="faq">
+        <h2>引导、更新与使用范围</h2>
+        <ul>
+          <li>
+            顶部“?”或“工具 → Translate Bridge for Zotero →
+            开始使用与配对…”可查看引导；“用户手册与依赖说明…”可离线打开本手册。
+          </li>
+          <li>
+            定位覆盖 PDF 全文；首次同步需等待全文读取，之后复用本机会话缓存。
+            支持两侧都有足够文字的相邻两页跨页高亮。纯扫描或加密
+            PDF、三页以上选区及网页/PDF 版本差异可能导致定位失败。
+          </li>
+          <li>
+            批注保存为 Zotero 原生高亮，不会覆盖原 PDF；分享带批注 PDF 请使用
+            Zotero 导出功能。
+          </li>
+          <li>
+            更新 Zotero 端：安装新版 XPI 并重启。更新 Chrome
+            端：用新版文件覆盖原加载文件夹，在扩展管理页点“重新加载”，再刷新论文页；换文件夹加载时需要重新配对。
+          </li>
+        </ul>
+      </section>
+      <section class="faq">
+        <h2>首次验收</h2>
+        <ol>
+          <li>点击 Chrome 扩展设置中的“保存并测试”，确认连接成功。</li>
+          <li>
+            选择 PDF 讨论部分的一句正文，写一条测试笔记并同步；核对 PDF
+            高亮位置、译文、笔记和颜色。
+          </li>
+          <li>点“打开选中段落”，确认定位正确，再开始正式使用。</li>
+        </ol>
+        <div class="tip">
+          把整个 ZIP
+          发给同事即可。每位同事在自己电脑生成配对码，不要分享个人配对码、浏览器配置或文库。
+        </div>
+      </section>
+      <section class="faq">
+        <h2>遇到问题</h2>
+        <ul>
+          <li>
+            <strong>Zotero 暂不可用：</strong>确认 Zotero
+            已打开；重新复制配对码并保存测试。
+          </li>
+          <li>
+            <strong>未找到文献：</strong>确认 Zotero 中已有该论文，DOI
+            或标题正确，并附有 PDF。
+          </li>
+          <li>
+            <strong>中文无法定位：</strong
+            >先刷新英文原始页面，再开启整页翻译，并选择完整句子。
+          </li>
+          <li>
+            <strong>Extension context invalidated：</strong>刷新当前论文网页。
+          </li>
+          <li>
+            <strong>“打开选中段落”是灰色：</strong
+            >尚未选择文字，或扩展仍在恢复对应英文原文。
+          </li>
+        </ul>
+      </section>
+      <footer>
+        优先环境：Windows、Zotero 9.0.6 或 10.0.3、桌面 Chrome 138+。Translate Bridge for Zotero
+        只把批注发送到本机 Zotero；Chrome/Google 翻译的数据处理遵循其服务规则。
+      </footer>
+    </main>
+  <section style="max-width:960px;margin:24px auto;padding:24px"><h2>网页显示已有 Zotero 批注 · 1.4.5</h2><p>同时更新两端插件，打开 Zotero 并刷新论文网页。在译桥侧栏的“已有 Zotero 批注”中查看原文、备注与页码。可可靠定位的文字显示原色标记，点击即可查看笔记；无法定位的批注保留在侧栏。修改 Zotero 批注后点击“刷新批注”。批注默认收起，展开后列表独立滚动；支持编辑评论和直接删除批注。文章笔记入口可不选正文就创建文献子笔记，本地保存草稿，手动写入 Zotero。</p><p>中文边界错位、重复文字和非文字批注不保证正文定位，可从侧栏跳回 Zotero。</p></section></body>
+</html>

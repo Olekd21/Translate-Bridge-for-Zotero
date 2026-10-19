@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "阅读足迹 · 阅读与文献",
+  "version": "1.6.0",
+  "description": "网页阅读、译桥文献批注与统一阅读手记。微信读书只采用官方时长。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "scripting",
+    "contextMenus",
+    "activeTab",
+    "offscreen",
+    "idle",
+    "unlimitedStorage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "阅读足迹",
+    "default_icon": {
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png",
+      "16": "icons/icon-16.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "translate/content.js"
+      ],
+      "css": [
+        "translate/content.css"
+      ],
+      "run_at": "document_start",
+      "exclude_matches": [
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ]
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "recognizer.js",
+        "content.js",
+        "notes-ui.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "pairing.js"
+      ],
+      "run_at": "document_idle",
+      "matches": [
+        "http://127.0.0.1:47831/connect*"
+      ]
+    }
+  ],
+  "icons": {
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "16": "icons/icon-16.png"
+  },
+  "minimum_chrome_version": "138",
+  "options_page": "translate/options.html"
+}

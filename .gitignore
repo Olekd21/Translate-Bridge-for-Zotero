@@ -16,3 +16,12 @@ packages/zotero-addon/.env
 /progress.md
 /task_plan.md
 /.playwright-cli/
+
+# Local reading data and validation profiles
+reading-footprint/output/
+reading-footprint/tests/package-*/
+reading-footprint/App/
+reading-footprint/backups/
+reading-footprint/**/window-cache/
+reading-data.json
+*-authorization.bin
