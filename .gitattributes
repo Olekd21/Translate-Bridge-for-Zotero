@@ -1,0 +1,3 @@
+
+# Preserve the exact files distributed in the Chrome extension ZIP.
+reading-footprint/connectors/browser/** -text
